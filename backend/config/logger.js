@@ -1,5 +1,8 @@
 const { createLogger, format, transports } = require('winston');
 const path = require('path');
+const fs = require('fs');
+
+fs.mkdirSync(path.join(__dirname, '../logs'), { recursive: true });
 
 const { combine, timestamp, printf, json } = format;
 

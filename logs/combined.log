@@ -214,3 +214,36 @@
 {"duration":"77ms","ip":"127.0.0.1","level":"info","message":"HTTP Request","method":"POST","path":"/api/v1/user/login","status":200,"timestamp":"2026-10-18 19:15:11"}
 {"employeeId":"employee-1","level":"warn","message":"Unauthorized or missing employee access attempt","timestamp":"2026-10-18 19:15:11","userId":"user-2"}
 {"duration":"5ms","ip":"127.0.0.1","level":"info","message":"HTTP Request","method":"GET","path":"/api/v1/emp/employees/employee-1","status":404,"timestamp":"2026-10-18 19:15:11"}
+{"level":"info","message":"Server is running on port 3000","timestamp":"2026-11-27 14:34:42"}
+{"duration":"22ms","ip":"127.0.0.1","level":"info","message":"HTTP Request","method":"GET","path":"/health","status":200,"timestamp":"2026-11-27 14:47:00"}
+{"level":"info","message":"User registered successfully: usera","timestamp":"2026-11-27 14:47:00"}
+{"duration":"75ms","ip":"127.0.0.1","level":"info","message":"HTTP Request","method":"POST","path":"/api/v1/user/signup","status":201,"timestamp":"2026-11-27 14:47:00"}
+{"level":"info","message":"User registered successfully: usera","timestamp":"2026-11-27 14:47:00"}
+{"duration":"74ms","ip":"127.0.0.1","level":"info","message":"HTTP Request","method":"POST","path":"/api/v1/user/signup","status":201,"timestamp":"2026-11-27 14:47:00"}
+{"level":"info","message":"User logged in successfully: usera","timestamp":"2026-11-27 14:47:00"}
+{"duration":"81ms","ip":"127.0.0.1","level":"info","message":"HTTP Request","method":"POST","path":"/api/v1/user/login","status":200,"timestamp":"2026-11-27 14:47:00"}
+{"level":"info","message":"User registered successfully: usera","timestamp":"2026-11-27 14:47:00"}
+{"duration":"77ms","ip":"127.0.0.1","level":"info","message":"HTTP Request","method":"POST","path":"/api/v1/user/signup","status":201,"timestamp":"2026-11-27 14:47:00"}
+{"level":"info","message":"User logged in successfully: usera","timestamp":"2026-11-27 14:47:01"}
+{"duration":"75ms","ip":"127.0.0.1","level":"info","message":"HTTP Request","method":"POST","path":"/api/v1/user/login","status":200,"timestamp":"2026-11-27 14:47:01"}
+{"employeeId":"employee-1","level":"info","message":"Employee created successfully by user user-1","timestamp":"2026-11-27 14:47:01"}
+{"duration":"24ms","ip":"127.0.0.1","level":"info","message":"HTTP Request","method":"POST","path":"/api/v1/emp/employees","status":201,"timestamp":"2026-11-27 14:47:01"}
+{"level":"info","message":"User registered successfully: usera","timestamp":"2026-11-27 14:47:01"}
+{"duration":"74ms","ip":"127.0.0.1","level":"info","message":"HTTP Request","method":"POST","path":"/api/v1/user/signup","status":201,"timestamp":"2026-11-27 14:47:01"}
+{"level":"info","message":"User logged in successfully: usera","timestamp":"2026-11-27 14:47:01"}
+{"duration":"74ms","ip":"127.0.0.1","level":"info","message":"HTTP Request","method":"POST","path":"/api/v1/user/login","status":200,"timestamp":"2026-11-27 14:47:01"}
+{"employeeId":"employee-1","level":"info","message":"Employee created successfully by user user-1","timestamp":"2026-11-27 14:47:01"}
+{"duration":"7ms","ip":"127.0.0.1","level":"info","message":"HTTP Request","method":"POST","path":"/api/v1/emp/employees","status":201,"timestamp":"2026-11-27 14:47:01"}
+{"duration":"2ms","ip":"127.0.0.1","level":"info","message":"HTTP Request","method":"GET","path":"/api/v1/emp/employees","status":200,"timestamp":"2026-11-27 14:47:01"}
+{"level":"info","message":"User registered successfully: usera","timestamp":"2026-11-27 14:47:01"}
+{"duration":"117ms","ip":"127.0.0.1","level":"info","message":"HTTP Request","method":"POST","path":"/api/v1/user/signup","status":201,"timestamp":"2026-11-27 14:47:01"}
+{"level":"info","message":"User logged in successfully: usera","timestamp":"2026-11-27 14:47:01"}
+{"duration":"73ms","ip":"127.0.0.1","level":"info","message":"HTTP Request","method":"POST","path":"/api/v1/user/login","status":200,"timestamp":"2026-11-27 14:47:01"}
+{"employeeId":"employee-1","level":"info","message":"Employee created successfully by user user-1","timestamp":"2026-11-27 14:47:01"}
+{"duration":"5ms","ip":"127.0.0.1","level":"info","message":"HTTP Request","method":"POST","path":"/api/v1/emp/employees","status":201,"timestamp":"2026-11-27 14:47:01"}
+{"level":"info","message":"User registered successfully: userb","timestamp":"2026-11-27 14:47:01"}
+{"duration":"73ms","ip":"127.0.0.1","level":"info","message":"HTTP Request","method":"POST","path":"/api/v1/user/signup","status":201,"timestamp":"2026-11-27 14:47:01"}
+{"level":"info","message":"User logged in successfully: userb","timestamp":"2026-11-27 14:47:01"}
+{"duration":"73ms","ip":"127.0.0.1","level":"info","message":"HTTP Request","method":"POST","path":"/api/v1/user/login","status":200,"timestamp":"2026-11-27 14:47:01"}
+{"employeeId":"employee-1","level":"warn","message":"Unauthorized or missing employee access attempt","timestamp":"2026-11-27 14:47:01","userId":"user-2"}
+{"duration":"5ms","ip":"127.0.0.1","level":"info","message":"HTTP Request","method":"GET","path":"/api/v1/emp/employees/employee-1","status":404,"timestamp":"2026-11-27 14:47:01"}

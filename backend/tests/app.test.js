@@ -87,6 +87,7 @@ class EmployeeModel {
 }
 
 process.env.JWT_SECRET = 'test-only-secret';
+process.env.FRONTEND_ORIGIN = 'http://localhost:5173';
 
 jest.doMock('../models/User.js', () => UserModel);
 jest.doMock('../models/Employee', () => EmployeeModel);
@@ -94,6 +95,7 @@ jest.doMock('../models/Employee', () => EmployeeModel);
 const authRoutes = require('../routes/auth.routes');
 const employeeRoutes = require('../routes/employee.routes');
 const requestLogger = require('../middleware/logger.middleware');
+const actualApp = require('../app');
 
 const app = express();
 app.use(helmet());
@@ -139,6 +141,28 @@ beforeEach(() => {
 });
 
 describe('COMP 3123 Assignment 1 API Tests', () => {
+  test('the application health check is available without starting a server', async () => {
+    const response = await request(actualApp).get('/health');
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body.status).toBe(true);
+    expect(response.body.timestamp).toBeDefined();
+  });
+
+  test('the application allows preflight requests only from the configured frontend', async () => {
+    const allowed = await request(actualApp)
+      .options('/api/v1/emp/employees')
+      .set('Origin', 'http://localhost:5173')
+      .set('Access-Control-Request-Method', 'GET');
+    const disallowed = await request(actualApp)
+      .options('/api/v1/emp/employees')
+      .set('Origin', 'http://example.test')
+      .set('Access-Control-Request-Method', 'GET');
+
+    expect(allowed.headers['access-control-allow-origin']).toBe('http://localhost:5173');
+    expect(disallowed.headers['access-control-allow-origin']).toBeUndefined();
+  });
+
   test('GET /health should return 200 OK', async () => {
     const response = await request(app).get('/health');
 

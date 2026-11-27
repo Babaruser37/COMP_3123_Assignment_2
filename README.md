@@ -1,21 +1,28 @@
 
 
 
+# Assignment 2: Backend Migration
+
+The existing Assignment 1 backend is now in `backend/`. The React frontend and Docker Compose configuration will be added in later stages.
+
 # Setup Instructions
 
-Clone the repository and install dependencies:
+Clone the repository, enter the backend directory, and install dependencies:
+```
+cd backend
 npm install
+```
 
-Configure environment variables in a .env file:
+Create `backend/.env` from `backend/.env.example` and configure the values:
 ```
 PORT=3000
-MONGODB_URI=//<your_mongodb_uri_here>/comp3123_assignment1
+MONGODB_URI=mongodb://localhost:27017/comp3123_assignment2
 JWT_SECRET=your_jwt_secret_key
 NODE_ENV=development
+FRONTEND_ORIGIN=http://localhost:5173
 ```
 
-
-Start your local MongoDB server
+Start your local MongoDB server. If you already have an Assignment 1 `.env`, update its database URI yourself before starting; the existing file was preserved.
 
 ## Run the application
 
@@ -23,10 +30,10 @@ Development mode: `npm run dev`
 
 Production mode: `npm start`
 
-Run unit/integration tests: `npm run tests`
+Run tests: `npm test`
 # Project Structure
 ```txt
-comp_3123_assignment_1/
+backend/
 ├── config/         # Database and Winston logger configuration
 ├── controllers/    # Request logic for users and employees
 ├── middleware/     # Authentication and request logging
@@ -34,6 +41,7 @@ comp_3123_assignment_1/
 ├── routes/         # Express route handlers
 ├── tests/          # Jest integration test suite
 ├── validators/     # Express-validator input rules
+├── app.js          # Express application and middleware
 └── server.js       # Main application entry point
 ```
 # API Endpoints

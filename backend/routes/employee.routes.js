@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const employeeController = require('../controllers/Employee.controller');
+const employeeController = require('../controllers/employee.controller');
 const verifyToken = require('../middleware/auth.middleware');
 const { validateEmployee } = require('../validators/validator');
 
