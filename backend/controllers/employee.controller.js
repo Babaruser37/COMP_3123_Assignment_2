@@ -1,5 +1,6 @@
 const Employee = require('../models/Employee');
 const logger = require('../config/logger');
+const { removePicture } = require('../utils/pictures');
 
 exports.getEmployees = async (req, res) => {
   try {
@@ -106,6 +107,12 @@ exports.deleteEmployee = async (req, res) => {
       return res.status(404).json({ status: false, message: 'Employee not found or unauthorized access.' });
     }
 
+    try {
+      await removePicture(employee.picture);
+    } catch (error) {
+      logger.error(`Could not remove picture ${employee.picture} for deleted employee ${employeeId}: ${error.message}`);
+      return res.status(500).json({ status: false, message: 'Employee was deleted, but the picture could not be removed.' });
+    }
     logger.info(`Employee deleted successfully`, { employeeId });
 
     return res.status(204).send(); 

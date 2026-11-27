@@ -38,6 +38,9 @@ const EmployeeSchema = new mongoose.Schema(
       required: [true, 'Department is required'],
       trim: true
     },
+    picture: {
+      type: String
+    },
     user: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',

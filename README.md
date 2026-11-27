@@ -7,6 +7,8 @@ The existing Assignment 1 backend is now in `backend/`. The React frontend and D
 
 # Setup Instructions
 
+Use Node.js 20.19 or later.
+
 Clone the repository, enter the backend directory, and install dependencies:
 ```
 cd backend
@@ -20,6 +22,7 @@ MONGODB_URI=mongodb://localhost:27017/comp3123_assignment2
 JWT_SECRET=your_jwt_secret_key
 NODE_ENV=development
 FRONTEND_ORIGIN=http://localhost:5173
+UPLOAD_DIR=uploads
 ```
 
 Start your local MongoDB server. If you already have an Assignment 1 `.env`, update its database URI yourself before starting; the existing file was preserved.
@@ -79,3 +82,11 @@ DELETE /employees : Delete employee using query parameter ?eid=ID
 DELETE /employees/:eid : Delete employee by ID
 
 Employee IDs must be valid MongoDB ObjectIds. Employee creation and full updates require all employee fields listed in the model. The server assigns ownership from the JWT; clients must not supply a `user` field. Reads, updates, and deletes only affect employees owned by the authenticated user.
+
+## Employee pictures
+
+`POST /api/v1/emp/employees/:eid/picture` uploads or replaces an optional picture. Send a `multipart/form-data` file named `picture` with the bearer token. JPEG and PNG files up to 2 MB are accepted; the server checks and re-encodes the image, with a 16-megapixel limit and an 8 MB processed-file limit.
+
+`GET /api/v1/emp/employees/:eid/picture` returns the picture bytes to its owner. It returns 404 if the employee or picture does not exist or is not owned by the caller. Pictures are not publicly served; a frontend should make an authenticated request and display the returned blob.
+
+Pictures are stored in `backend/uploads` by default, or in the directory configured by `UPLOAD_DIR` (relative paths are resolved from `backend/`). Back up this directory alongside the database. Replacement and employee deletion remove the previous picture. If file cleanup fails after a database change, the API reports that partial failure and logs the filename for manual cleanup. A database error during upload may also leave a file that needs manual review; do not remove a file while an employee still references it.
