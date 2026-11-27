@@ -3,7 +3,16 @@ const logger = require('../config/logger');
 
 exports.getEmployees = async (req, res) => {
   try {
-    const employees = await Employee.find({ user: req.user.userId });
+    const filter = { user: req.user.userId };
+    for (const field of ['department', 'position']) {
+      const value = req.query[field]?.trim();
+      if (value) {
+        const escaped = value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        filter[field] = new RegExp(escaped, 'i');
+      }
+    }
+
+    const employees = await Employee.find(filter);
     return res.status(200).json({
       status: true,
       count: employees.length,

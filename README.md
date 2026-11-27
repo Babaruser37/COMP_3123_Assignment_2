@@ -56,13 +56,17 @@ POST /signup : Register a new user account
 
 POST /login : Authenticate user and receive JWT token
 
-Signup requires a username (3-100 characters), valid email, and a password of at least 6 characters and at most 72 UTF-8 bytes. Login accepts a username or email and a password. Invalid input returns HTTP 400 with validation details; submitted values are omitted from validation responses and validation logs.
+Signup requires a username (3-100 characters), valid email, and a password of at least 6 characters and at most 72 UTF-8 bytes. Login accepts a username or email and a password. Invalid input returns HTTP 400 with validation details; submitted values are omitted from those details. Request URLs, including query parameters, are logged.
 
 ## Employee Routes (/api/v1/emp)
 
 Header required for all employee routes: Authorization: Bearer <JWT_TOKEN>
 
 GET /employees : Fetch all employees owned by authenticated user
+
+Optional query parameters `department` and `position` filter this list using case-insensitive partial matches. If both are provided, both must match. Empty or whitespace-only values are ignored; each value is limited to 100 characters. Special characters are treated literally. Repeated parameters and control characters are rejected with HTTP 400.
+
+Example: `GET /api/v1/emp/employees?department=engineering&position=developer`
 
 POST /employees : Create a new employee entry
 

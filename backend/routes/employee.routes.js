@@ -2,11 +2,16 @@ const express = require('express');
 const router = express.Router();
 const employeeController = require('../controllers/employee.controller');
 const verifyToken = require('../middleware/auth.middleware');
-const { validateEmployee, validateEmployeeParamId, validateEmployeeQueryId } = require('../validators/validator');
+const {
+  validateEmployee,
+  validateEmployeeParamId,
+  validateEmployeeQueryId,
+  validateEmployeeSearch
+} = require('../validators/validator');
 
 router.use(verifyToken);
 
-router.get('/employees', employeeController.getEmployees);
+router.get('/employees', validateEmployeeSearch, employeeController.getEmployees);
 router.post('/employees', validateEmployee, employeeController.createEmployee);
 router.get('/employees/:eid', validateEmployeeParamId, employeeController.getEmployeeById);
 router.put('/employees/:eid', validateEmployeeParamId, validateEmployee, employeeController.updateEmployee);

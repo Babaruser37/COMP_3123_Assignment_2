@@ -107,10 +107,20 @@ const validateEmployeeQueryId = [
   validateResult
 ];
 
+const validateEmployeeSearch = [
+  query(['department', 'position']).optional()
+    .isString().withMessage('Search values must be strings').bail()
+    .isLength({ max: 100 }).withMessage('Search values cannot exceed 100 characters')
+    .custom((value) => !/[\x00-\x1f\x7f]/.test(value))
+    .withMessage('Search values cannot contain control characters'),
+  validateResult
+];
+
 module.exports = {
   validateSignup,
   validateLogin,
   validateEmployee,
   validateEmployeeParamId,
-  validateEmployeeQueryId
+  validateEmployeeQueryId,
+  validateEmployeeSearch
 };
