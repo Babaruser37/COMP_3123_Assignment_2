@@ -44,7 +44,7 @@ let nextEmployeeId = 1;
 class EmployeeModel {
   constructor(data) {
     Object.assign(this, data);
-    this._id = `employee-${nextEmployeeId++}`;
+    this._id = (nextEmployeeId++).toString(16).padStart(24, '0');
     this.created_at = new Date();
     this.updated_at = this.created_at;
   }

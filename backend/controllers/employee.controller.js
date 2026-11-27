@@ -64,18 +64,17 @@ exports.getEmployeeById = async (req, res) => {
 exports.updateEmployee = async (req, res) => {
   try {
     const employeeId = req.params.eid;
-    
-    const employee = await Employee.findOne({ _id: employeeId, user: req.user.userId });
-    if (!employee) {
+    const { first_name, last_name, email, position, salary, date_of_joining, department } = req.body;
+    const updatedEmployee = await Employee.findOneAndUpdate(
+      { _id: employeeId, user: req.user.userId },
+      { first_name, last_name, email, position, salary, date_of_joining, department },
+      { returnDocument: 'after', runValidators: true }
+    );
+
+    if (!updatedEmployee) {
       logger.warn(`Unauthorized or missing employee update attempt`, { employeeId, userId: req.user.userId });
       return res.status(404).json({ status: false, message: 'Employee not found or unauthorized access.' });
     }
-
-    const updatedEmployee = await Employee.findByIdAndUpdate(
-      employeeId,
-      { ...req.body, updated_at: Date.now() },
-      { new: true, runValidators: true }
-    );
 
     logger.info(`Employee updated successfully`, { employeeId });
     return res.status(200).json({
@@ -91,19 +90,13 @@ exports.updateEmployee = async (req, res) => {
 
 exports.deleteEmployee = async (req, res) => {
   try {
-    const employeeId = req.query.eid || req.params.eid;
-
-    if (!employeeId) {
-      return res.status(400).json({ status: false, message: 'Employee ID (eid) is required.' });
-    }
-
-    const employee = await Employee.findOne({ _id: employeeId, user: req.user.userId });
+    const employeeId = req.params.eid || req.query.eid;
+    const employee = await Employee.findOneAndDelete({ _id: employeeId, user: req.user.userId });
     if (!employee) {
       logger.warn(`Unauthorized or missing employee deletion attempt`, { employeeId, userId: req.user.userId });
       return res.status(404).json({ status: false, message: 'Employee not found or unauthorized access.' });
     }
 
-    await Employee.findByIdAndDelete(employeeId);
     logger.info(`Employee deleted successfully`, { employeeId });
 
     return res.status(204).send(); 

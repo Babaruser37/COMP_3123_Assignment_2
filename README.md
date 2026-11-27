@@ -56,6 +56,8 @@ POST /signup : Register a new user account
 
 POST /login : Authenticate user and receive JWT token
 
+Signup requires a username (3-100 characters), valid email, and a password of at least 6 characters and at most 72 UTF-8 bytes. Login accepts a username or email and a password. Invalid input returns HTTP 400 with validation details; submitted values are omitted from validation responses and validation logs.
+
 ## Employee Routes (/api/v1/emp)
 
 Header required for all employee routes: Authorization: Bearer <JWT_TOKEN>
@@ -69,3 +71,7 @@ GET /employees/:eid : Fetch specific employee by ID (ownership enforced)
 PUT /employees/:eid : Update existing employee by ID (ownership enforced)
 
 DELETE /employees : Delete employee using query parameter ?eid=ID
+
+DELETE /employees/:eid : Delete employee by ID
+
+Employee IDs must be valid MongoDB ObjectIds. Employee creation and full updates require all employee fields listed in the model. The server assigns ownership from the JWT; clients must not supply a `user` field. Reads, updates, and deletes only affect employees owned by the authenticated user.
