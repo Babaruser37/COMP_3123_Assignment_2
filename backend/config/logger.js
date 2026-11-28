@@ -31,13 +31,11 @@ const logger = createLogger({
   ]
 });
 
-if (process.env.NODE_ENV !== 'production') {
-  logger.add(new transports.Console({
-    format: combine(
-      timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
-      consoleFormat
-    )
-  }));
-}
+logger.add(new transports.Console({
+  format: combine(
+    timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
+    consoleFormat
+  )
+}));
 
 module.exports = logger;

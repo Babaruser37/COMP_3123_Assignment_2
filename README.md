@@ -3,9 +3,26 @@
 
 # Assignment 2: Employee Manager
 
-The existing Assignment 1 backend is in `backend/`; the React frontend is in `frontend/`. Docker Compose configuration will be added in a later stage.
+The existing Assignment 1 backend is in `backend/`; the React frontend is in `frontend/`. Docker Compose runs both applications and MongoDB.
 
 # Setup Instructions
+
+## Run with Docker Compose
+
+Install Docker Desktop and start its engine. From the project root:
+
+1. Copy `.env.example` to `.env` and replace `JWT_SECRET` with a long, random secret. Never commit `.env`.
+2. Run `docker compose up -d --build`.
+3. Open `http://localhost:5173`. The backend health check is at `http://localhost:3000/health`.
+4. To stop the containers, run `docker compose down`.
+
+The root `.env` configures Compose, not the separate local-development `.env` files. If you change `FRONTEND_PORT` or `BACKEND_PORT`, also update `FRONTEND_ORIGIN` and `VITE_API_BASE_URL` to match the browser-accessible URLs, then rebuild with `docker compose up -d --build`. The frontend API URL is embedded at build time.
+
+The backend connects to MongoDB over the Compose network; MongoDB is not published to the host. This local development setup does not enable MongoDB authentication and should not be exposed publicly. Named volumes preserve the database, employee pictures, and backend logs across container restarts and `docker compose down`. Back up both the database and picture volumes. `docker compose down -v` deletes these volumes and their data.
+
+For troubleshooting, use `docker compose ps` and `docker compose logs backend`. The backend writes logs to both the log volume and the container console.
+
+## Run locally without Docker
 
 Use Node.js 20.19 or later.
 
@@ -52,16 +69,9 @@ Run `npm run build` in `frontend/` to build the production frontend.
 
 # Project Structure
 ```txt
-backend/
-├── config/         # Database and Winston logger configuration
-├── controllers/    # Request logic for users and employees
-├── middleware/     # Authentication and request logging
-├── models/         # User and Employee Mongoose schemas
-├── routes/         # Express route handlers
-├── tests/          # Jest integration test suite
-├── validators/     # Express-validator input rules
-├── app.js          # Express application and middleware
-└── server.js       # Main application entry point
+├── docker-compose.yml
+├── backend/        # Express API, MongoDB models, uploads, and logs
+└── frontend/       # React application
 ```
 # API Endpoints
 
