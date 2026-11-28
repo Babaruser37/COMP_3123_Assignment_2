@@ -17,8 +17,6 @@ The root `.env` configures Compose, not the separate local-development `.env` fi
 
 The backend connects to MongoDB over the Compose network; MongoDB is not published to the host. This local development setup does not enable MongoDB authentication and should not be exposed publicly. Named volumes preserve the database, employee pictures, and backend logs across container restarts and `docker compose down`. Back up both the database and picture volumes. `docker compose down -v` deletes these volumes and their data.
 
-For troubleshooting, use `docker compose ps` and `docker compose logs backend`. The backend writes logs to both the log volume and the container console.
-
 ## Run locally without Docker
 
 Use Node.js 20.19 or later.
