@@ -52,6 +52,12 @@ Production mode: `npm start`
 
 Run tests: `npm test`
 
+## Optional demo data
+
+For local development, add `SEED_DEMO_DATA=true` to `backend/.env` and start the backend. Sign in with username `demo` and password `Demo123!` to see three sample employees. These employees belong to the demo account and are not visible to other users.
+
+The demo data is seeded once per database; restarting the backend does not restore deleted or changed demo records. Use the demo account only for local development. Docker Compose does not currently pass `SEED_DEMO_DATA` to the backend.
+
 ## Run the frontend
 
 In a second terminal:
