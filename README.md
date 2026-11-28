@@ -1,9 +1,9 @@
 
 
 
-# Assignment 2: Backend Migration
+# Assignment 2: Employee Manager
 
-The existing Assignment 1 backend is now in `backend/`. The React frontend and Docker Compose configuration will be added in later stages.
+The existing Assignment 1 backend is in `backend/`; the React frontend is in `frontend/`. Docker Compose configuration will be added in a later stage.
 
 # Setup Instructions
 
@@ -34,6 +34,22 @@ Development mode: `npm run dev`
 Production mode: `npm start`
 
 Run tests: `npm test`
+
+## Run the frontend
+
+In a second terminal:
+```
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`. The frontend uses React, React Router, Axios, and Tailwind CSS. Its default API URL is `http://localhost:3000/api/v1`; to change it, copy `frontend/.env.example` to `frontend/.env` and set `VITE_API_BASE_URL` before starting the frontend. The backend's `FRONTEND_ORIGIN` must match the browser's frontend origin.
+
+The JWT is kept in browser session storage for the current tab and removed on sign-out or a 401 response. It survives refreshes in that tab but is readable by JavaScript, so an XSS vulnerability could expose it. The frontend communicates only with the API, never directly with MongoDB.
+
+Run `npm run build` in `frontend/` to build the production frontend.
+
 # Project Structure
 ```txt
 backend/

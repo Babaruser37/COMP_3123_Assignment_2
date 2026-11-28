@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pitch-black-50: #f4f2f1;
+  --color-pitch-black-100: #e9e6e2;
+  --color-pitch-black-200: #d3ccc5;
+  --color-pitch-black-300: #bcb3a9;
+  --color-pitch-black-400: #a6998c;
+  --color-pitch-black-500: #90806f;
+  --color-pitch-black-600: #736659;
+  --color-pitch-black-700: #564d43;
+  --color-pitch-black-800: #3a332c;
+  --color-pitch-black-900: #1d1a16;
+  --color-pitch-black-950: #141210;
+  --color-dark-khaki-50: #f5f5ef;
+  --color-dark-khaki-100: #ebebe0;
+  --color-dark-khaki-200: #d7d8c0;
+  --color-dark-khaki-300: #c3c4a1;
+  --color-dark-khaki-400: #afb082;
+  --color-dark-khaki-500: #9b9d62;
+  --color-dark-khaki-600: #7c7d4f;
+  --color-dark-khaki-700: #5d5e3b;
+  --color-dark-khaki-800: #3e3f27;
+  --color-dark-khaki-900: #1f1f14;
+  --color-dark-khaki-950: #16160e;
+  --color-ebony-50: #f5f4f0;
+  --color-ebony-100: #eae8e1;
+  --color-ebony-200: #d5d2c3;
+  --color-ebony-300: #c0bba5;
+  --color-ebony-400: #aba587;
+  --color-ebony-500: #968e69;
+  --color-ebony-600: #787254;
+  --color-ebony-700: #5a553f;
+  --color-ebony-800: #3c392a;
+  --color-ebony-900: #1e1c15;
+  --color-ebony-950: #15140f;
+  --color-tea-green-50: #f7f9ec;
+  --color-tea-green-100: #eef2d9;
+  --color-tea-green-200: #dde6b3;
+  --color-tea-green-300: #ccd98c;
+  --color-tea-green-400: #bbcc66;
+  --color-tea-green-500: #aabf40;
+  --color-tea-green-600: #889933;
+  --color-tea-green-700: #667326;
+  --color-tea-green-800: #444d19;
+  --color-tea-green-900: #22260d;
+  --color-tea-green-950: #181b09;
+}
+
+@layer base {
+  body { @apply min-w-80 bg-pitch-black-50 font-sans text-pitch-black-950; }
+  a { @apply text-dark-khaki-700 no-underline hover:underline; }
+  button { @apply cursor-pointer; }
+  label { @apply grid gap-2 font-semibold text-pitch-black-800; }
+  input, select { @apply w-full min-w-0 rounded-md border border-pitch-black-500 bg-dark-khaki-50 px-3 py-2 font-normal text-pitch-black-950 placeholder:text-pitch-black-700; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+    @apply outline-2 outline-offset-2 outline-tea-green-700;
+  }
+}
+
+@layer components {
+  .button { @apply inline-flex cursor-pointer items-center justify-center rounded-md border border-dark-khaki-700 bg-dark-khaki-700 px-4 py-2.5 font-semibold text-tea-green-50 no-underline hover:bg-dark-khaki-800 hover:no-underline disabled:cursor-wait disabled:opacity-65; }
+  .button-secondary { @apply border-dark-khaki-700 bg-ebony-50 text-dark-khaki-700 hover:bg-tea-green-100; }
+  .button-danger { @apply border-pitch-black-800 bg-pitch-black-800 hover:bg-pitch-black-950; }
+  .card { @apply rounded-xl border border-ebony-200 bg-ebony-50 p-6 shadow-sm; }
+  .eyebrow { @apply mb-2 text-xs font-bold tracking-widest text-dark-khaki-700; }
+  .notice { @apply mb-4 rounded-md border border-tea-green-600 bg-tea-green-100 px-4 py-3 text-dark-khaki-900; }
+  .error { @apply mb-4 rounded-md border border-pitch-black-600 bg-pitch-black-100 px-4 py-3 text-pitch-black-950; }
+}
