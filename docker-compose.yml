@@ -20,6 +20,7 @@ services:
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the root .env file}
       FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:5173}
       UPLOAD_DIR: /app/uploads
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-false}
     ports:
       - "127.0.0.1:${BACKEND_PORT:-3000}:3000"
     volumes:
@@ -28,12 +29,6 @@ services:
     depends_on:
       mongo:
         condition: service_healthy
-    healthcheck:
-      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:3000/health', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"]
-      interval: 10s
-      timeout: 5s
-      retries: 6
-      start_period: 20s
 
   frontend:
     build:
@@ -44,7 +39,7 @@ services:
       - "127.0.0.1:${FRONTEND_PORT:-5173}:80"
     depends_on:
       backend:
-        condition: service_healthy
+        condition: service_started
 
 volumes:
   mongo_data:

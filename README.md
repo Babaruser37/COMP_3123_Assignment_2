@@ -1,6 +1,3 @@
-
-
-
 # Assignment 2: Employee Manager
 
 The existing Assignment 1 backend is in `backend/`; the React frontend is in `frontend/`. Docker Compose runs both applications and MongoDB.
@@ -27,12 +24,14 @@ For troubleshooting, use `docker compose ps` and `docker compose logs backend`. 
 Use Node.js 20.19 or later.
 
 Clone the repository, enter the backend directory, and install dependencies:
+
 ```
 cd backend
 npm install
 ```
 
 Create `backend/.env` from `backend/.env.example` and configure the values:
+
 ```
 PORT=3000
 MONGODB_URI=mongodb://localhost:27017/comp3123_assignment2
@@ -54,13 +53,14 @@ Run tests: `npm test`
 
 ## Optional demo data
 
-For local development, add `SEED_DEMO_DATA=true` to `backend/.env` and start the backend. Sign in with username `demo` and password `Demo123!` to see three sample employees. These employees belong to the demo account and are not visible to other users.
+For local development, set `SEED_DEMO_DATA=true` in `backend/.env` and restart the backend. For Docker Compose, set it in the root `.env` instead, then run `docker compose up -d --build` to recreate the backend container. The backend container does not use `backend/.env`.
 
-The demo data is seeded once per database; restarting the backend does not restore deleted or changed demo records. Use the demo account only for local development. Docker Compose does not currently pass `SEED_DEMO_DATA` to the backend.
+Sign in with username `demo` and password `Demo123!` to see three sample employees. These employees belong to the demo account and are not visible to other users.
 
 ## Run the frontend
 
 In a second terminal:
+
 ```
 cd frontend
 npm install
@@ -74,6 +74,7 @@ The JWT is kept in browser session storage for the current tab and removed on si
 Run `npm run build` in `frontend/` to build the production frontend.
 
 # Project Structure
+
 ```txt
 ├── docker-compose.yml
 ├── backend/        # Express API, MongoDB models, uploads, and logs
